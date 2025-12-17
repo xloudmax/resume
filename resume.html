@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沈宇飞 - 个人简历</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #0366d6;
+            --text-main: #24292e;
+            --text-secondary: #586069;
+            --bg-body: #f0f2f5;
+            --border-color: #e1e4e8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            min-height: 297mm;
+        }
+        .link {
+            color: #000;
+        }
+        /* 头部样式 - Flex布局 */
+        .header-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        /* 左侧区域 */
+        .header-left { flex: 1; }
+        
+        .header-left h1 {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .contact-list {
+            display: grid;
+            grid-template-columns: auto auto; /* 两列自适应 */
+            gap: 8px 40px; /* 行间距 8px，列间距 40px */
+            justify-content: start; /* 内容靠左对齐 */
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+            white-space: nowrap; /* 防止文字换行 */
+        }
+        
+        .contact-item i {
+            width: 20px;
+            text-align: center;
+            color: var(--accent-color);
+            margin-right: 8px;
+            font-size: 15px;
+        }
+        
+        .contact-item a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .contact-item a:hover {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+        /* 右侧：照片区域 */
+        .header-right { margin-left: 30px; }
+        .photo-box {
+            width: 102px; height: 136px;
+            background-color: #f3f3f3; border: 1px solid #ddd; border-radius: 4px;
+            overflow: hidden; position: relative; cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .photo-placeholder {
+            width: 100%; height: 100%; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; color: #aaa; font-size: 12px;
+        }
+        .photo-placeholder i { font-size: 24px; margin-bottom: 5px; }
+
+        /* Markdown 样式 */
+        .markdown-body link { color:#000}
+        .markdown-body h1 { display: none;}
+        
+        .markdown-body h2 {
+            font-size: 18px; border-bottom: 2px solid #eaecef; padding-bottom: 6px;
+            margin-top: 24px; margin-bottom: 16px; color: var(--primary-color);
+            display: flex; align-items: center;
+        }
+        .markdown-body h2 i { margin-right: 8px; color: var(--accent-color); font-size: 16px; }
+
+        /* H3 项目标题 */
+        .markdown-body h3 {
+            font-size: 20px; margin-top: 16px; margin-bottom: 6px;
+            display: flex; align-items: center; color: #000;
+        }
+        .markdown-body h4 {
+            font-size: 16px; margin-top: 8px; margin-bottom: 4px;
+            display: flex; align-items: center; color: #000;
+        }
+        /* 时间/角色 (自动靠右) */
+        .markdown-body h3 em {
+            margin-left: auto;
+            font-style: normal; font-size: 13px; color: var(--text-secondary);
+            background: #f6f8fa; padding: 2px 8px; border-radius: 12px;
+            border: 1px solid #d1d5da; white-space: nowrap;
+        }
+
+        .markdown-body ul { padding-left: 20px; margin-bottom: 10px; }
+        .markdown-body li { margin-bottom: 3px; color: #333; text-align: justify; }
+        .markdown-body strong { color: #000; font-weight: 600; }
+        
+        .markdown-body code {
+            font-family: Consolas, monospace; font-size: 12px;
+            background-color: rgba(27,31,35,0.05); padding: 2px 5px;
+            border-radius: 3px; margin: 0 2px; color: #24292e;
+        }
+        
+        .markdown-body blockquote {
+            color: var(--text-secondary); border-left: 4px solid var(--accent-color);
+            background: #f1f8ff; padding: 8px 12px; margin: 8px 0; font-size: 13px;
+        }
+        .markdown-body blockquote p { margin: 0; }
+
+        .badge-211 {
+            background: linear-gradient(135deg, #0366d6, #2188ff); color: white;
+            font-size: 12px; padding: 2px 6px; border-radius: 4px; font-weight: bold;
+            margin-left: 8px; margin-right: 5px; transform: translateY(-1px); display: inline-block;
+        }
+        
+        .highlight-gold {
+            color: #b07c09; background: #fff8c5; padding: 1px 5px;
+            border-radius: 3px; font-weight: 700; border: 1px solid #e3ce82;
+        }
+
+        /* 打印与工具栏 */
+        .toolbar { position: fixed; top: 20px; right: 20px; z-index: 999; display: flex; gap: 10px; }
+        .btn {
+            background: var(--primary-color); color: white; border: none;
+            padding: 8px 16px; border-radius: 6px; cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2); font-size: 14px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .btn-green { background: #2ea44f; }
+        .editor-wrapper { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; backdrop-filter: blur(2px); }
+        .editor-box { width: 90%; max-width: 1000px; height: 85vh; background: white; margin: 40px auto; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        textarea { flex: 1; padding: 15px; font-family: 'Menlo', monospace; font-size: 14px; border: 1px solid #ddd; border-radius: 4px; resize: none; margin-bottom: 10px; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; margin: 0; width: 100%; max-width: 100%; padding: 0 15px; }
+            .toolbar, .editor-wrapper, .photo-placeholder { display: none !important; }
+            .photo-box { border: 1px solid #ddd; }
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            a { text-decoration: none; color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <button class="btn" onclick="openEditor()"><i class="fas fa-pen"></i> 编辑内容</button>
+        <button class="btn btn-green" onclick="window.print()"><i class="fas fa-print"></i> 打印 / PDF</button>
+    </div>
+
+    <div class="container" id="resume-view">
+        <div class="header-custom">
+            <!-- 左侧：信息区域 -->
+            <div class="header-left">
+                <h1>沈宇飞</h1>
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i> 177-9727-0269
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i> 
+                        <a href="mailto:xloudmax@gmail.com">xloudmax@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-weixin"></i> xloud_max
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-github"></i> 
+                        <a href="https://github.com/xloudmax" target="_blank">github.com/xloudmax</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：照片 -->
+            <div class="header-right">
+                <div class="photo-box" onclick="document.getElementById('photo-upload').click()">
+                    <img id="avatar-img" src="" alt="个人照片">
+                    <div class="photo-placeholder" id="avatar-placeholder">
+                        <i class="fas fa-camera"></i><span>点击上传</span>
+                    </div>
+                    <input type="file" id="photo-upload" accept="image/*" style="display: none;" onchange="loadPhoto(event)">
+                </div>
+            </div>
+        </div>
+
+        <div id="markdown-content" class="markdown-body"></div>
+    </div>
+
+    <div class="editor-wrapper" id="editor-modal">
+        <div class="editor-box">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <h3 style="margin:0;">Markdown 编辑器</h3>
+                <button onclick="closeEditor()" style="background:none;border:none;cursor:pointer;font-size:18px;">&times;</button>
+            </div>
+            <textarea id="markdown-input"></textarea>
+            <div style="text-align: right;">
+                <button class="btn btn-green" style="display:inline-flex;" onclick="saveContent()"><i class="fas fa-check"></i> 保存更改</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultData = `
+## <i class="fas fa-graduation-cap"></i> 教育背景
+
+### 暨南大学 <span class="badge-211">211工程</span> *2022.09 - 2026.06*
+**人工智能 / 工学学士**
+- **语言能力**：英语 CET-6
+
+## <i class="fas fa-shield-alt"></i> 实习与实践
+### **淘天集团**  ｜ 淘宝直播-用户终端技术 *2025.06 - 2025.09*
+#### 前端开发实习生 - 负责淘宝APP-淘宝直播中的直播搜索、橱窗和内部D2C（设计稿to代码）工具开发
+- **自研 AI 流式输出通用组件 (LUI)**：从 0 到 1 构建支持 **大模型流式输出** 的完整组件。
+    - **架构设计**：采用 **Hooks 组合模式** 实现打字、滚动、状态管理逻辑解耦，确保组件完全无状态且高度可复用。
+    - **视觉渲染创新**：结合 **CSS Mask 遮罩** 与 **DOM TreeWalker API**，实时遍历 DOM 树精准定位 Markdown 视口末端位置，实现高度平滑的内容渐变；针对纯文本场景优化了 CSS 渐变渲染方案。
+    - **组件化与影响力**：已成功接入**淘宝直播搜索-AI买手**、**点淘APP-AI点淘鸭**等核心流式输出业务场景。
+    - **性能与交互**：通过**动态性能调节算法**实时计算最优渲染延迟，显著降低 CPU 占用；引入**动画锁机制**解决了程序自动滚动与用户手动操作间的 \`onScroll\` 事件冲突。
+- **搜索业务数据驱动优化**：负责直播主搜索 - “相似商品聚合卡”模块 **从需求评审到业务开发、跟测的全链路实现** 
+    - **技术实现**：在搜索结果页新增横滑聚合展示模块，支持同类商品的去重与分批加载机制；将“双列流新卡片”数据结构适配为旧版入参，集成复杂权益数据，并引入 **A/B Test** 支持两套不同样式与规则的对比验证。
+- **AI 研发工程化卡口**：基于 **Def 插件** 建立 CI/CD 自动拦截机制。
+    - **核心逻辑**：追踪代码完整上线流程，旨在确保前端项目的代码变更符合AI生码流程要求，推动开发团队采用AI辅助开发工具，提升代码质量和开发效率。
+- **AI 生码建设**：
+    - **标签管理** ：后端利用 **FastAPI + SQLAlchemy** 构建组件标签管理系统后端，支撑多组件库的 CRUD 链路与多库查询。
+    - **多模态组件识别与生成**：利用 **RAG** 与 **VLM** 对设计稿进行深度特征提取，构建**样式层级中间表示 (IR) 树结构**；通过 IR 树精准匹配组件标签，通过标签管理系统查询不同组件库，并递归生成标准化的样式代码。
+---
+### 暨南大学珠海校区网络安全实践基地 *2023.09 - 至今*
+#### 战队队长
+- **技术攻关**：专注于 **二进制安全与逆向工程**，负责网络安全竞赛，维护学校系统网络安全等
+- **团队管理**：组织每周技术分享会，制定队员培养计划，带领团队获得 **第十七届全国大学生信息安全竞赛-创新单项奖（CTF工控）全国第一名**。
+
+### 暨南大学电脑义修志愿服务队 *2022.09 - 2025.09*
+#### 队长
+- 暨南大学**党建、团建品牌项目**，组织并参与 **50+** 场校内及社区公益维修活动，累计服务师生 **1000+** 人次
+- 负责校内、社区电脑维护维修，开展志愿者活动，宣传科普计算机知识等
+
+## <i class="fas fa-project-diagram"></i> 项目经历
+
+### 基于 LLM 和 VLM 的人机协作智能装配系统 *2024.03 - 2025.03*
+**项目负责人** - 针对工业非结构化场景，构建基于**双模型协同 (LLM+VLM)** 的智能装配框架
+- **零样本视觉感知**：设计基于 **DINOv2 + PCA** 的无监督定位流水线。利用 ViT 提取深层语义特征，通过主成分分析解耦前景与背景，在**无标注数据**下实现物体语义分割；级联 VLM 进行细粒度属性分析。
+- **自然语言指令解析**：提出基于 **LLM** 的语义解析模块，利用 Prompt Engineering 将模糊的人类指令转化为标准化的 JSON 任务序列，降低 80% 的操作门槛。
+- **闭环控制决策**：融合感知信息与 LLM 决策，基于 **MPC (模型预测控制)** 生成平滑的机械臂轨迹，实现复杂装配任务的自主执行。
+
+> **成果**：ICCMS 2025 (EI) **论文发表** | 2024国家级大创**优秀结项** | 中国大学生机械工程创新创意大赛**国家级二等奖**
+
+### **现代化全栈博客平台 (<a href="https://github.com/xloudmax" target="_blank">github.com/xloudmax</a>)** *2024.06 - 至今*
+**全栈开发** - 构建高性能、类型安全的内容管理系统，解决传统 **REST API** 的固有缺陷
+- **架构设计与性能优化**：采用 **Clean Architecture** 分层架构，利用 **GORM Preload** 解决 GraphQL N+1 查询问题，查询效率提升 (10倍+)。
+- **数据库调优**：针对 SQLite 进行 **Connection Pooling** 调优（单例模式），解决高并发下的 "database is locked" 问题；将标签/分类系统重构为 **Many-to-Many** 关系模型，显著提高数据一致性。
+- **搜索引擎开发**：集成 **SQLite FTS5** 实现全文检索，替代低效的 SQL \`LIKE\` 查询；设计 **LRU 缓存策略** (SearchCacheService)，将高频搜索响应时间降低至毫秒级。
+- **前端工程化与安全**：基于 **React 19 + TypeScript + Apollo Client**，利用 **GraphQL Code Generator** 实现端到端类型安全；设计 **JWT + Refresh Token (Rotation)** 双重认证机制，结合 Axios Interceptor 实现无感 Token 刷新。
+
+## <i class="fas fa-trophy"></i> 荣誉奖项
+
+- **<span class="highlight-gold">全国第一名</span> - 第十七届全国大学生信息安全竞赛 - 创新单项奖 (CTF工控)**   *(2024)*
+- **国家级二等奖** - 中国大学生机械工程创新创意大赛   *(2024)*
+- **Second Class Prize** - ASC世界大学生超级计算机竞赛 (ASC25)   *(2025)*
+- **国家级二等奖** - “美亚杯”第十一届中国电子数据取证大赛   *(2025)*
+- **EI 会议论文** *LLM and VLM-Assisted Human-Robot Collaboration Framework for Smart Assembly Cells* (ICCMS 2025)
+`;
+
+        const input = document.getElementById('markdown-input');
+        const view = document.getElementById('markdown-content');
+        const modal = document.getElementById('editor-modal');
+
+        function init() {
+            const saved = localStorage.getItem('resume_content_v6'); // 版本号 v6
+            const content = saved ? saved : defaultData;
+            input.value = content;
+            render(content);
+        }
+
+        function render(md) { view.innerHTML = marked.parse(md); }
+        function openEditor() { modal.style.display = 'block'; input.focus(); }
+        function closeEditor() { modal.style.display = 'none'; }
+        function saveContent() {
+            const val = input.value;
+            localStorage.setItem('resume_content_v6', val);
+            render(val);
+            closeEditor();
+        }
+        function loadPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('avatar-img').src = e.target.result;
+                    document.getElementById('avatar-img').style.display = 'block';
+                    document.getElementById('avatar-placeholder').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        init();
+        window.onclick = function(event) { if (event.target == modal) closeEditor(); }
+    </script>
+</body>
+</html>
